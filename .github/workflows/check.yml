@@ -63,6 +63,11 @@ jobs:
           set -euo pipefail
           base="https://raw.githubusercontent.com/openai/codex/${CODEX_VALIDATOR_SHA}/codex-rs/skills/src/assets/samples/plugin-creator/scripts"
           curl --fail --silent --show-error --location "$base/validate_plugin.py" --output /tmp/validate_plugin.py
+          # This validator was removed upstream before the plugin directory
+          # started requiring interface.supportURL, so it rejects the field.
+          # Teach the pinned copy to accept it and check it like websiteURL.
+          sed -i 's/"websiteURL",/"websiteURL", "supportURL",/' /tmp/validate_plugin.py
+          test "$(grep -c '"supportURL"' /tmp/validate_plugin.py)" -eq 2
           uv run --with pyyaml python /tmp/validate_plugin.py dist/codex
       - name: Validate Grok plugin
         run: npx --yes @xai-official/grok plugin validate .

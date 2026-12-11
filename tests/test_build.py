@@ -91,6 +91,27 @@ def test_distribution_rejects_too_many_default_prompts(tmp_path: Path) -> None:
         validate_distribution("codex", output, current_version())
 
 
+@pytest.mark.parametrize("support_url", [None, "mailto:support@fastapicloud.com"])
+def test_distribution_requires_https_support_url(
+    tmp_path: Path, support_url: str | None
+) -> None:
+    output = tmp_path / "codex"
+    build("codex", output)
+    manifest_path = output / ".codex-plugin" / "plugin.json"
+    manifest = json.loads(manifest_path.read_text())
+    if support_url is None:
+        del manifest["interface"]["supportURL"]
+    else:
+        manifest["interface"]["supportURL"] = support_url
+    manifest_path.write_text(json.dumps(manifest))
+
+    with pytest.raises(
+        ValidationError,
+        match="interface.supportURL must be an HTTPS URL",
+    ):
+        validate_distribution("codex", output, current_version())
+
+
 def test_release_rejects_invalid_openai_metadata(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

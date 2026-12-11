@@ -36,6 +36,13 @@ OPENAI_INTERFACE_FIELDS = {
     "default_prompt",
 }
 CODEX_DEFAULT_PROMPT_LIMIT = 3
+# The plugin directory review blocks a submission that lacks any of these.
+CODEX_REQUIRED_URL_FIELDS = (
+    "websiteURL",
+    "supportURL",
+    "privacyPolicyURL",
+    "termsOfServiceURL",
+)
 
 
 class ValidationError(RuntimeError):
@@ -232,6 +239,12 @@ def validate_distribution(target: str, distribution: Path, version: str) -> None
             len(default_prompts) <= CODEX_DEFAULT_PROMPT_LIMIT,
             f"interface.defaultPrompt must contain at most "
             f"{CODEX_DEFAULT_PROMPT_LIMIT} prompts in {manifest_path}",
+        )
+    for field in CODEX_REQUIRED_URL_FIELDS:
+        url = interface.get(field)
+        require(
+            isinstance(url, str) and url.startswith("https://"),
+            f"interface.{field} must be an HTTPS URL in {manifest_path}",
         )
     require((distribution / "assets" / "logo.png").is_file(), "Missing Codex logo")
     validate_skills(distribution / "skills", codex_metadata=True)
