@@ -20,7 +20,7 @@ uvx fastapi-new --help
 Supported arguments and options:
 
 - `PROJECT`: optional project name or path. If omitted, initializes the current directory.
-- `--python` / `-p`: optional Python version for the new project. It must be Python 3.10 or newer.
+- `--python` / `-p`: optional Python version for the new project. It must be Python 3.11 or newer.
 
 ## Workflow
 
