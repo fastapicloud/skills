@@ -2,6 +2,8 @@
 
 ## Latest Changes
 
+## 0.3.4 (2026-12-11)
+
 ### Features
 
 * ✨ Add a support URL to the Codex plugin. PR [#18](https://github.com/fastapicloud/skills/pull/18) by [@patrick91](https://github.com/patrick91).
