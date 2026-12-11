@@ -2,6 +2,10 @@
 
 ## Latest Changes
 
+### Docs
+
+* 📝 Update skills for FastAPI Cloud CLI 0.29.2. PR [#16](https://github.com/fastapicloud/skills/pull/16) by [@patrick91](https://github.com/patrick91).
+
 ## 0.3.2 (2026-09-10)
 
 ### Docs
