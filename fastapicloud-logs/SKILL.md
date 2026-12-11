@@ -73,6 +73,8 @@ uv run fastapi cloud deployments get DEPLOYMENT_ID --app-id APP_ID --json
 
 Inspect `data.deployment.status` and `data.deployment.failure`. Build completion alone does not establish that the deployment is healthy.
 
+`scaled_to_zero` and `scaling_from_zero`, reported by CLI `0.29.1` or newer, are successful statuses; do not report them as failures. A status of `unknown` means the installed CLI does not recognize the status FastAPI Cloud returned. Report it as a stale CLI, not as a failed deployment, and follow the `fastapicloud-deploy` CLI baseline if the user wants to update.
+
 ## Authentication
 
 Treat auth as a blocker, not the main workflow:
