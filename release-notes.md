@@ -4,6 +4,7 @@
 
 ### Docs
 
+* 📝 Show only `uvx library-skills` in the README. PR [#24](https://github.com/fastapicloud/skills/pull/24) by [@tiangolo](https://github.com/tiangolo).
 * 📝 Move development instructions out of the README. PR [#23](https://github.com/fastapicloud/skills/pull/23) by [@tiangolo](https://github.com/tiangolo).
 
 ### Internal
