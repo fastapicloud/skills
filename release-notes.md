@@ -2,6 +2,10 @@
 
 ## Latest Changes
 
+### Internal
+
+* 👷 Automate FastAPI Cloud skill updates from CLI releases. PR [#22](https://github.com/fastapicloud/skills/pull/22) by [@tiangolo](https://github.com/tiangolo).
+
 ## 0.4.0 (2026-12-17)
 
 ### Breaking Changes
