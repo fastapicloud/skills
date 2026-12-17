@@ -1,0 +1,58 @@
+name: Sync FastAPI Cloud skill
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: sync-fastapicloud
+
+jobs:
+  sync:
+    if: github.repository == 'fastapicloud/skills' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Get the latest FastAPI Cloud CLI release
+        id: cli
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(gh release view --repo fastapilabs/fastapi-cloud-cli --json tagName --jq .tagName)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: fastapilabs/fastapi-cloud-cli
+          ref: refs/tags/${{ steps.cli.outputs.version }}
+          path: dist/fastapi-cloud-cli
+          persist-credentials: false
+      - name: Sync the skill and its references
+        run: |
+          skill=dist/fastapi-cloud-cli/src/fastapi_cloud_cli/.agents/skills/fastapicloud
+          test -s "$skill/SKILL.md"
+          rsync --recursive --checksum --delete \
+            --include='/SKILL.md' --include='/references/***' --exclude='*' \
+            "$skill/" fastapicloud/
+      - name: Get PR Submit token
+        id: pr-submit
+        uses: tiangolo/pr-submit@d802fdf59bde80bc3eb8bd3259f4cbeec63de4aa # 0.0.1
+      - name: Create or update the sync pull request
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          token: ${{ steps.pr-submit.outputs.token }}
+          branch: sync-fastapicloud
+          delete-branch: true
+          add-paths: fastapicloud/
+          title: 📝 Sync the FastAPI Cloud skill from fastapi-cloud-cli ${{ steps.cli.outputs.version }}
+          commit-message: 📝 Sync the FastAPI Cloud skill from fastapi-cloud-cli ${{ steps.cli.outputs.version }}
+          body: https://github.com/fastapilabs/fastapi-cloud-cli/releases/tag/${{ steps.cli.outputs.version }}
+          labels: docs

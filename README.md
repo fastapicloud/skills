@@ -18,10 +18,13 @@ fastapicloud/references/
 src/plugins/codex/              # Codex archive metadata
 ```
 
-Make changes to `fastapicloud/SKILL.md` and `fastapicloud/references/` in
-[fastapi-cloud-cli](https://github.com/fastapilabs/fastapi-cloud-cli/tree/main/src/fastapi_cloud_cli/.agents/skills/fastapicloud)
-and copy them here after a CLI release. Keep `fastapicloud/agents/openai.yaml`
-in this repository.
+Edit `fastapicloud/SKILL.md` and `fastapicloud/references/` in
+[fastapi-cloud-cli](https://github.com/fastapilabs/fastapi-cloud-cli/tree/main/src/fastapi_cloud_cli/.agents/skills/fastapicloud).
+Keep `fastapicloud/agents/openai.yaml` here.
+
+The **Sync FastAPI Cloud skill** workflow checks the latest CLI release daily.
+It opens or updates a pull request for any changes, including deleted references.
+You can also run it manually from GitHub Actions.
 
 Each skill is an immediate child of the repository root so Amp can install the
 repository without a subpath. Claude, Cursor, and Grok Build use explicit paths
