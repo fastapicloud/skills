@@ -66,11 +66,10 @@ You can also invoke a skill by name.
 
 ## FastAPI framework skills
 
-You can also use [Library Skills](https://library-skills.io/) to install skills for the versions of FastAPI and other dependencies in your project. Run the command for your project from its root directory.
+You can also use [Library Skills](https://library-skills.io/) to install skills for the versions of FastAPI and other dependencies in your project. Run this command from the project root.
 
 ```bash
-uvx library-skills        # Python projects
-npx library-skills        # JavaScript and TypeScript projects
+uvx library-skills
 ```
 
 When prompted, choose the skill directory for your coding agent.
