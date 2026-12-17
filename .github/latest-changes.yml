@@ -1,8 +1,9 @@
 auto-labels:
   docs:
     - README.md
-    - "**/SKILL.md"
   feature:
+    - "**/SKILL.md"
+    - "*/references/**"
     - .claude-plugin/**
     - .grok-plugin/**
     - plugins/**

@@ -52,7 +52,7 @@ jobs:
           branch: sync-fastapicloud
           delete-branch: true
           add-paths: fastapicloud/
-          title: 📝 Sync the FastAPI Cloud skill from fastapi-cloud-cli ${{ steps.cli.outputs.version }}
-          commit-message: 📝 Sync the FastAPI Cloud skill from fastapi-cloud-cli ${{ steps.cli.outputs.version }}
+          title: ✨ Sync the FastAPI Cloud skill from fastapi-cloud-cli ${{ steps.cli.outputs.version }}
+          commit-message: ✨ Sync the FastAPI Cloud skill from fastapi-cloud-cli ${{ steps.cli.outputs.version }}
           body: https://github.com/fastapilabs/fastapi-cloud-cli/releases/tag/${{ steps.cli.outputs.version }}
-          labels: docs
+          labels: feature
