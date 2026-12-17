@@ -1,12 +1,10 @@
 # FastAPI Cloud (Codex plugin)
 
-Generated Codex plugin for working with FastAPI Cloud from local FastAPI
-projects: create apps, deploy, connect third-party resources, inspect logs, and
-manage environment variables.
+This plugin is built from [fastapicloud/skills](https://github.com/fastapicloud/skills).
 
-This directory is the direct plugin archive layout uploaded to OpenAI. Its
-source of truth is
-[`fastapicloud/skills`](https://github.com/fastapicloud/skills).
+- Use `$fastapi-new` to create a FastAPI project.
+- Use `$fastapicloud` to deploy and manage apps, inspect logs, configure
+  environment variables and domains, and connect services.
 
 ## Contents
 
@@ -16,8 +14,11 @@ source of truth is
 
 ## Validate
 
+From the [skills repository](https://github.com/fastapicloud/skills) at the
+matching release tag, run the validator on the extracted plugin directory.
+
 ```bash
-uv run --with pyyaml python ~/.codex/skills/.system/plugin-creator/scripts/validate_plugin.py .
+uv run scripts/validate.py codex /path/to/extracted/plugin
 ```
 
 The plugin is published under the MIT license.

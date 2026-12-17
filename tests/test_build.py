@@ -169,4 +169,7 @@ def test_openai_archive_has_upload_root_layout(tmp_path: Path) -> None:
     assert "assets/logo.png" in names
     assert "skills/fastapi-new/SKILL.md" in names
     assert "skills/fastapi-new/agents/openai.yaml" in names
+    assert "skills/fastapicloud/SKILL.md" in names
+    assert "skills/fastapicloud/agents/openai.yaml" in names
+    assert "skills/fastapicloud/references/deploy.md" in names
     assert not any(name.startswith("plugins/fastapicloud/") for name in names)

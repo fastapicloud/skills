@@ -1,24 +1,27 @@
 # FastAPI Cloud agent skills
 
-One repository for FastAPI Cloud skills across Cursor and Grok Bot, Claude
-Code, Codex and ChatGPT, Grok Build, and Amp. The same top-level skill
-directories are the source of truth for every client; provider manifests are
-small adapters and are never maintained in separate generated repositories.
+This repository distributes two skills for Amp, Claude Code, Codex, ChatGPT,
+Cursor, Grok Bot, and Grok Build.
+
+- `fastapi-new` creates a new FastAPI project.
+- `fastapicloud` deploys and manages apps on FastAPI Cloud.
 
 ## Repository layout
 
 ```text
 fastapi-new/SKILL.md
-fastapicloud-deploy/SKILL.md
-fastapicloud-domains/SKILL.md
-fastapicloud-env/SKILL.md
-fastapicloud-integrations/SKILL.md
-fastapicloud-logs/SKILL.md
+fastapicloud/SKILL.md
+fastapicloud/references/
 .claude-plugin/                 # Direct Claude Code plugin and marketplace
 .cursor-plugin/                 # Cursor and Grok Bot marketplace plugin
 .grok-plugin/                   # Direct Grok Build plugin
 src/plugins/codex/              # Codex archive metadata
 ```
+
+Make changes to `fastapicloud/SKILL.md` and `fastapicloud/references/` in
+[fastapi-cloud-cli](https://github.com/fastapilabs/fastapi-cloud-cli/tree/main/src/fastapi_cloud_cli/.agents/skills/fastapicloud)
+and copy them here after a CLI release. Keep `fastapicloud/agents/openai.yaml`
+in this repository.
 
 Each skill is an immediate child of the repository root so Amp can install the
 repository without a subpath. Claude, Cursor, and Grok Build use explicit paths
@@ -41,15 +44,20 @@ amp skill add fastapicloud/skills
 /reload-plugins
 ```
 
-The skills are namespaced by the plugin name, for example
-`/fastapicloud:fastapicloud-deploy`. Claude also invokes them automatically
-when relevant.
+Claude can select a skill automatically. To invoke one explicitly, use
+`/fastapicloud:fastapi-new` to create a project or `/fastapicloud:fastapicloud`
+to deploy and manage an app.
 
 ### Cursor and Grok Bot
 
-Install **FastAPI Cloud** from the
-[Cursor Marketplace](https://cursor.com/marketplace). Cursor and Grok Bot use
-the same marketplace plugin.
+In Cursor, run this command in chat to install the plugin from GitHub.
+
+```text
+/add-plugin https://github.com/fastapicloud/skills
+```
+
+For Grok Bot, check the [Cursor Marketplace](https://cursor.com/marketplace)
+for **FastAPI Cloud**.
 
 ### Grok Build
 
@@ -59,8 +67,8 @@ grok plugin install fastapicloud/skills --trust
 
 ### Codex and ChatGPT
 
-Releases attach `fastapicloud-openai-<version>.zip`, which has the direct plugin
-root expected by OpenAI. Upload that archive to the OpenAI plugin platform.
+Open the [FastAPI Cloud plugin](https://chatgpt.com/plugins/plugins_6a43d405a4c88191a1ffe835883d9119)
+and add it to Codex and ChatGPT.
 
 ## FastAPI framework skills
 
@@ -117,10 +125,10 @@ release is public:
 3. For Codex and ChatGPT, create or update the plugin at the
    [OpenAI plugin platform](https://platform.openai.com/plugins) and upload the
    release ZIP.
-4. To publish in Grok Build's official catalog, update the plugin's pinned
-   commit in [xAI's plugin marketplace](https://github.com/xai-org/plugin-marketplace),
-   regenerate and validate its index as directed by that repository, and open a
-   pull request.
+4. To publish in Grok Build's official catalog, follow
+   [xAI's contribution guide](https://github.com/xai-org/plugin-marketplace/blob/main/CONTRIBUTING.md)
+   to add or update the plugin entry. Pin the release commit, regenerate and
+   validate the index, and open a pull request.
 5. Smoke-test the Amp, Claude Code, and Grok Build install commands above from
    the released `main` branch.
 

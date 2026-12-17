@@ -7,14 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "src" / "plugins"
-SKILL_NAMES = (
-    "fastapi-new",
-    "fastapicloud-deploy",
-    "fastapicloud-domains",
-    "fastapicloud-env",
-    "fastapicloud-integrations",
-    "fastapicloud-logs",
-)
+SKILL_NAMES = ("fastapi-new", "fastapicloud")
 TARGETS = ("codex",)
 
 
