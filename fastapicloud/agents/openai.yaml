@@ -1,0 +1,4 @@
+interface:
+  display_name: "FastAPI Cloud"
+  short_description: "Deploy and manage FastAPI apps on FastAPI Cloud"
+  default_prompt: "Use $fastapicloud to deploy this app to FastAPI Cloud."

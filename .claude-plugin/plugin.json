@@ -22,10 +22,6 @@
   ],
   "skills": [
     "./fastapi-new/",
-    "./fastapicloud-deploy/",
-    "./fastapicloud-domains/",
-    "./fastapicloud-env/",
-    "./fastapicloud-integrations/",
-    "./fastapicloud-logs/"
+    "./fastapicloud/"
   ]
 }
