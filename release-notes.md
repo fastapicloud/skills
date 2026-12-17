@@ -2,6 +2,10 @@
 
 ## Latest Changes
 
+### Docs
+
+* 📝 Move development instructions out of the README. PR [#23](https://github.com/fastapicloud/skills/pull/23) by [@tiangolo](https://github.com/tiangolo).
+
 ### Internal
 
 * 👷 Automate FastAPI Cloud skill updates from CLI releases. PR [#22](https://github.com/fastapicloud/skills/pull/22) by [@tiangolo](https://github.com/tiangolo).
