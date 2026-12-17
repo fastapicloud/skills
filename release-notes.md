@@ -2,6 +2,10 @@
 
 ## Latest Changes
 
+### Breaking Changes
+
+* 💥 Replace the five FastAPI Cloud skills with a single `fastapicloud` skill. PR [#20](https://github.com/fastapicloud/skills/pull/20) by [@tiangolo](https://github.com/tiangolo).
+
 ## 0.3.4 (2026-12-11)
 
 ### Features
